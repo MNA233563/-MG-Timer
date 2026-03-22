@@ -1,0 +1,73 @@
+:root {
+    --primary-color: #007AFF;
+    --interval-color: #FF9500;
+    --bg-color: #ffffff;
+    --graph-bg: #f0f0f0;
+}
+
+body {
+    margin: 0;
+    font-family: "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", sans-serif;
+    background: var(--bg-color);
+    overflow: hidden;
+    color: #333;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.screen {
+    display: none;
+    height: 100vh;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.screen.active { display: flex; }
+
+/* オープニング */
+.logo-text { font-size: 3rem; color: var(--primary-color); }
+.footer-copy { position: absolute; bottom: 30px; font-size: 0.8rem; color: #aaa; }
+
+/* メイン画面設定 */
+.settings { width: 85%; max-width: 350px; }
+.setting-item { margin-bottom: 30px; }
+.setting-item label { display: block; font-weight: bold; margin-bottom: 10px; color: #666; }
+.picker-group select { padding: 12px; font-size: 1.2rem; border-radius: 10px; border: 1px solid #ccc; background: #fff; }
+
+.cool-buttons { display: flex; gap: 10px; justify-content: space-between; }
+.cool-buttons button { 
+    flex: 1; height: 50px; border-radius: 10px; border: 1px solid #ddd; 
+    background: white; font-size: 1.1rem; cursor: pointer; transition: 0.2s;
+}
+.cool-buttons button.selected { background: var(--primary-color); color: white; border-color: var(--primary-color); }
+
+.toggle-row { display: flex; align-items: center; justify-content: center; gap: 15px; font-weight: bold; }
+
+/* ピザグラフ */
+.timer-container { 
+    position: relative; width: 320px; height: 320px; 
+    display: flex; align-items: center; justify-content: center; 
+}
+.pizza-graph {
+    width: 100%; height: 100%; border-radius: 50%;
+    background: conic-gradient(var(--graph-color, var(--primary-color)) 0%, var(--graph-bg) 0%);
+    transition: none; /* アニメーションはJSで制御するため無効化 */
+}
+.display-time { position: absolute; font-size: 5rem; font-weight: bold; font-variant-numeric: tabular-nums; }
+.display-status { position: absolute; bottom: 40px; font-size: 1.2rem; color: #666; font-weight: bold; }
+
+/* ボタン類 */
+.primary-btn { 
+    margin-top: 20px; width: 220px; padding: 18px; 
+    background: var(--primary-color); color: white; border: none; 
+    border-radius: 40px; font-size: 1.4rem; font-weight: bold; box-shadow: 0 4px 15px rgba(0,122,255,0.3);
+}
+.cancel-btn { margin-top: 40px; background: none; border: none; color: #ff3b30; font-size: 1.1rem; font-weight: bold; }
+
+/* スイッチ */
+.switch { position: relative; display: inline-block; width: 60px; height: 30px; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .3s; border-radius: 30px; }
+.slider:before { position: absolute; content: ""; height: 22px; width: 22px; left: 4px; bottom: 4px; background-color: white; transition: .3s; border-radius: 50%; }
+input:checked + .slider { background-color: var(--primary-color); }
+input:checked + .slider:before { transform: translateX(30px); }

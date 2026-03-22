@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>MG Timer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-512.png">
+</head>
+<body>
+    <section id="screen-opening" class="screen active">
+        <div class="center-content">
+            <h1 class="logo-text">MG Timer</h1>
+        </div>
+        <div class="footer-copy">
+            <small>&copy; Koji Yamamoto 2026</small>
+        </div>
+    </section>
+
+    <section id="screen-main" class="screen">
+        <header><h1>MG Timer</h1></header>
+        <div class="settings">
+            <div class="setting-item">
+                <label>タイマー設定</label>
+                <div class="picker-group">
+                    <select id="set-timer-min"></select> 分
+                    <select id="set-timer-sec"></select> 秒
+                </div>
+            </div>
+            <div class="setting-item">
+                <label>インターバル</label>
+                <div class="picker-group">
+                    <select id="set-interval-sec"></select> 秒
+                </div>
+            </div>
+            <div class="setting-item">
+                <label>クール数</label>
+                <div class="cool-buttons" id="cool-selector">
+                    <button type="button" data-value="1">1</button>
+                    <button type="button" data-value="2">2</button>
+                    <button type="button" data-value="3">3</button>
+                    <button type="button" data-value="4">4</button>
+                    <button type="button" data-value="5">5</button>
+                </div>
+            </div>
+            <div class="setting-item toggle-row">
+                <span>UP</span>
+                <label class="switch">
+                    <input type="checkbox" id="mode-toggle">
+                    <span class="slider"></span>
+                </label>
+                <span>DOWN</span>
+            </div>
+        </div>
+        <button id="btn-start" class="primary-btn">START</button>
+    </section>
+
+    <section id="screen-timer" class="screen">
+        <div class="timer-container">
+            <div id="pizza-graph" class="pizza-graph"></div>
+            <div id="display-time" class="display-time">00:00</div>
+            <div id="display-status" class="display-status">1 / 5 COOL</div>
+        </div>
+        <button id="btn-cancel" class="cancel-btn">CANCEL</button>
+    </section>
+
+    <script src="app.js"></script>
+</body>
+</html>
