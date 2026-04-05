@@ -1,71 +1,92 @@
+
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>MG Timer</title>
     <link rel="stylesheet" href="style.css">
     <link rel="manifest" href="manifest.json">
-    <link rel="apple-touch-icon" href="icon-512.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
 </head>
 <body>
-    <section id="screen-opening" class="screen active">
-        <div class="center-content">
-            <h1 class="logo-text">MG Timer</h1>
-        </div>
-        <div class="footer-copy">
-            <small>&copy; Koji Yamamoto(YMF) 2026</small>
-        </div>
-    </section>
 
-    <section id="screen-main" class="screen">
-        <header><h1>MG Timer</h1></header>
-        <div class="settings">
-            <div class="setting-item">
-                <label>タイマー設定</label>
-                <div class="picker-group">
-                    <select id="set-timer-min"></select> 分
-                    <select id="set-timer-sec"></select> 秒
-                </div>
-            </div>
-            <div class="setting-item">
-                <label>インターバル</label>
-                <div class="picker-group">
-                    <select id="set-interval-sec"></select> 秒
-                </div>
-            </div>
-            <div class="setting-item">
-                <label>クール数</label>
-                <div class="cool-buttons" id="cool-selector">
-                    <button type="button" data-value="1">1</button>
-                    <button type="button" data-value="2">2</button>
-                    <button type="button" data-value="3">3</button>
-                    <button type="button" data-value="4">4</button>
-                    <button type="button" data-value="5">5</button>
-                </div>
-            </div>
-            <div class="setting-item toggle-row">
-                <span>UP</span>
-                <label class="switch">
-                    <input type="checkbox" id="mode-toggle">
-                    <span class="slider"></span>
-                </label>
-                <span>DOWN</span>
-            </div>
+    <div id="splash-screen" class="view active">
+        <div class="splash-content">
+            <img src="icons/icon-512.png" alt="Icon" class="splash-logo">
+            <h1 class="app-title">MG Timer</h1>
+            <p class="app-version">Ver.1.0β</p>
+            <p class="copyright">© Koji Yamamoto (YMF) 2026</p>
         </div>
-        <button id="btn-start" class="primary-btn">START</button>
-    </section>
+    </div>
 
-    <section id="screen-timer" class="screen">
+    <div id="settings-screen" class="view">
+        <header>
+            <button class="icon-btn">⚙️</button>
+        </header>
+        <main class="settings-form">
+            <section class="setting-item">
+                <label>TIME</label>
+                <div class="picker-group">
+                    <select id="time-min"></select> : <select id="time-sec"></select>
+                </div>
+            </section>
+            
+            <section class="setting-item">
+                <label>ADDITIONAL TIME</label>
+                <div class="picker-group">
+                    <select id="add-min"></select> : <select id="add-sec"></select>
+                </div>
+            </section>
+
+            <section class="setting-item">
+                <label>COUNT</label>
+                <div class="segmented-control" id="count-mode">
+                    <button data-value="down" class="selected">DOWN</button>
+                    <button data-value="up">UP</button>
+                </div>
+            </section>
+
+            <section class="setting-item">
+                <label>AUTO-ADVANCE</label>
+                <div class="segmented-control" id="auto-advance">
+                    <button data-value="on" class="selected">ON</button>
+                    <button data-value="off">OFF</button>
+                </div>
+            </section>
+
+            <section class="setting-item">
+                <label>STUDENTS</label>
+                <div class="segmented-control" id="students-count">
+                    <button data-value="1">1</button>
+                    <button data-value="2">2</button>
+                    <button data-value="3" class="selected">3</button>
+                    <button data-value="4">4</button>
+                    <button data-value="5">5</button>
+                </div>
+            </section>
+            
+            <button id="start-btn" class="main-btn">START</button>
+        </main>
+    </div>
+
+    <div id="timer-screen" class="view">
         <div class="timer-container">
-            <div id="pizza-graph" class="pizza-graph"></div>
-            <div id="display-time" class="display-time">00:00</div>
-            <div id="display-status" class="display-status">1 / 5 COOL</div>
+            <svg class="progress-ring" viewBox="0 0 100 100">
+                <circle class="ring-bg" cx="50" cy="50" r="45"></circle>
+                <circle class="ring-fill" cx="50" cy="50" r="45"></circle>
+            </svg>
+            <div id="timer-display">0:00</div>
+            <div id="countdown-overlay"></div>
         </div>
-        <button id="btn-cancel" class="cancel-btn">CANCEL</button>
-    </section>
+        <div class="timer-controls">
+            <button id="cancel-btn">キャンセル</button>
+            <div id="student-indicator">Student 1/3</div>
+            <button id="next-btn" class="hidden">NEXT</button>
+        </div>
+    </div>
 
-    <script src="app.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
